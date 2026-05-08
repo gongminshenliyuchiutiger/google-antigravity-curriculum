@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Antigravity: 教師 50 項全能清單</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4285F4; --success: #34A853; --warning: #FBBC04; --danger: #EA4335;
+            --bg: #f8f9fa; --card-bg: #ffffff; --text-main: #202124; --text-sub: #5f6368;
+            --border: #dadce0; --radius: 12px; --shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        
+        body { 
+            font-family: 'Inter', 'Noto Sans TC', sans-serif; 
+            background-color: var(--bg); 
+            color: var(--text-main); 
+            line-height: 1.6; 
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        header { 
+            background: linear-gradient(135deg, #4285F4, #34A853); 
+            color: white; 
+            padding: 15px 20px; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        @media (min-width: 768px) {
+            header { flex-direction: row; justify-content: space-between; align-items: center; padding: 15px 30px; }
+            .header-progress-wrap { width: 300px; }
+        }
+        
+        .header-title-row { display: flex; align-items: center; gap: 12px; margin-bottom: 5px; flex-wrap: wrap;}
+        .header-title-row h1 { font-weight: 900; font-size: 1.5rem; letter-spacing: 1px; margin: 0; }
+        
+        .header-fb-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-decoration: none;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.2s ease;
+        }
+        .header-fb-badge:hover { background: rgba(255, 255, 255, 0.3); transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+        .header-title p { font-size: 0.85rem; font-weight: 600; opacity: 0.9; margin: 0; }
+        
+        .header-progress-wrap { font-weight: 700; font-size: 0.9rem; }
+        .progress-text-row { display: flex; justify-content: space-between; margin-bottom: 5px; }
+        .progress-wrap { height: 8px; background: rgba(255,255,255,0.3); border-radius: 4px; overflow: hidden; }
+        #progress-bar { height: 100%; background: #fff; width: 0%; transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        main { flex: 1; width: 100%; padding-top: 25px; }
+
+        .search-container { max-width: 800px; margin: 0 auto 20px; padding: 0 15px; position: relative; }
+        .search-container i.search-icon { position: absolute; left: 30px; top: 50%; transform: translateY(-50%); color: var(--text-sub); }
+        #search-input { width: 100%; padding: 14px 20px 14px 45px; border-radius: 24px; border: 1px solid var(--border); font-size: 1rem; outline: none; transition: all 0.3s; box-shadow: var(--shadow); }
+        #search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(66, 133, 244, 0.15); }
+
+        .nav-categories { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 20px auto 30px; max-width: 1000px; padding: 0 15px; }
+        .nav-btn { background: #fff; border: 1px solid var(--border); padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; cursor: pointer; color: var(--text-sub); text-decoration: none; transition: all 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.02); display: flex; align-items: center; gap: 6px; }
+        .nav-btn:hover { background: var(--primary); color: #fff; transform: translateY(-2px); border-color: var(--primary); }
+        
+        .container { max-width: 950px; margin: 0 auto; padding: 0 15px; }
+        .category-group { margin-bottom: 50px; scroll-margin-top: 100px; }
+        .category-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 20px; border-left: 5px solid var(--primary); padding-left: 12px; color: var(--text-main); display: flex; align-items: center; gap: 10px;}
+        
+        .task-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+        .task-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+        .task-card:hover { transform: translateY(-3px); box-shadow: 0 8px 16px rgba(0,0,0,0.08); border-color: #d2e3fc; }
+        .task-card.checked { background: #f1f8e9; border-color: var(--success); }
+        .task-card.checked:hover { border-color: var(--success); }
+        
+        .card-header { padding: 16px 18px; display: flex; align-items: center; gap: 12px; cursor: pointer; flex-wrap: wrap; }
+        
+        .checkbox-container { width: 26px; height: 26px; border: 2px solid var(--border); border-radius: 6px; background: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; }
+        .task-card.checked .checkbox-container { background: var(--success); border-color: var(--success); }
+        .checkbox-container::after { content: '\f00c'; font-family: 'Font Awesome 6 Free'; font-weight: 900; color: #fff; display: none; font-size: 0.9rem; }
+        .task-card.checked .checkbox-container::after { display: block; animation: popIn 0.3s; }
+        @keyframes popIn { 0% { transform: scale(0); } 80% { transform: scale(1.2); } 100% { transform: scale(1); } }
+        
+        .task-id { width: 35px; font-weight: 900; color: var(--primary); font-size: 0.95rem; }
+        .task-title { font-weight: 700; font-size: 1.05rem; flex-grow: 1; }
+        
+        .tag-group { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; margin-right: 10px;}
+        @media (max-width: 600px) { .tag-group { margin-left: 0; width: 100%; margin-top: 5px; } }
+        
+        .task-tag { padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+        .scene-tag { background: #f8f9fa; color: #5f6368; border: 1px solid #dadce0; }
+        .scene-tag i { color: #80868b; }
+        
+        .expand-icon { transition: transform 0.3s; color: #aaa; }
+        @media (max-width: 600px) { .expand-icon { position: absolute; right: 20px; top: 20px; } .card-header { position: relative; } }
+        .task-card.expanded .expand-icon { transform: rotate(180deg); color: var(--primary); }
+        
+        .card-detail { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; background: #fafafa; }
+        .task-card.expanded .card-detail { max-height: 2000px; border-top: 1px solid var(--border); padding: 18px; }
+        .detail-label { font-size: 0.9rem; font-weight: 800; margin: 15px 0 8px; display: flex; align-items: center; gap: 8px; color: var(--text-main); }
+        
+        .steps-box { background: #fff; border: 1px solid #eee; padding: 12px; border-radius: 8px; font-size: 0.95rem; color: #3c4043; line-height: 1.6; }
+        
+        .tip-box { background: #fff8e1; border-left: 4px solid var(--warning); padding: 10px 15px; border-radius: 4px 8px 8px 4px; font-size: 0.9rem; color: #795548; margin-top: 10px; font-weight: 600; display: flex; align-items: flex-start; gap: 8px;}
+        .tip-box i { margin-top: 3px; color: var(--warning); }
+
+        .prompt-container { position: relative; margin-top: 8px; }
+        .prompt-box { background: #202124; color: #e8eaed; padding: 15px; border-radius: 8px; font-family: 'Courier New', Courier, monospace; font-size: 0.9rem; white-space: pre-wrap; line-height: 1.6; }
+        
+        mark.highlight { background-color: var(--warning); color: #202124; padding: 0 2px; border-radius: 3px; font-weight: 800; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+
+        .copy-btn { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); width: 32px; height: 32px; border-radius: 6px; font-size: 0.9rem; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(4px); }
+        .copy-btn:hover { background: var(--primary); border-color: var(--primary); transform: scale(1.05); }
+        
+        #mascot { position: fixed; bottom: 25px; left: 25px; width: 90px; height: 90px; cursor: grab; z-index: 1000; transition: filter 0.3s; touch-action: none; }
+        #mascot:active { cursor: grabbing; }
+        #mascot img { width: 100%; pointer-events: none; }
+        #mascot:hover { animation: float 2s ease-in-out infinite; filter: drop-shadow(0 10px 15px rgba(66, 133, 244, 0.4)); }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        
+        .actions-right { position: fixed; bottom: 25px; right: 25px; display: flex; flex-direction: column; gap: 12px; z-index: 1001; }
+        .action-float { background: var(--danger); color: #fff; border: none; width: 52px; height: 52px; border-radius: 50%; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.25); font-size: 1.2rem; transition: transform 0.2s; display: flex; align-items: center; justify-content: center;}
+        .action-float:hover { transform: scale(1.1); }
+        
+        footer { background: #202124; color: #9aa0a6; text-align: center; padding: 40px 20px 80px; margin-top: auto; font-size: 0.9rem; width: 100%; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+        
+        .fb-link { color: #4267B2; background: #fff; padding: 8px 16px; border-radius: 20px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s; box-shadow: 0 2px 5px rgba(0,0,0,0.2); margin-bottom: 5px; }
+        .fb-link:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.3); background: #f0f2f5; }
+        .copyright { color: #fff; font-weight: 600; letter-spacing: 0.5px; }
+        
+        .no-result { text-align: center; padding: 40px; color: var(--text-sub); display: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-title">
+        <div class="header-title-row">
+            <h1>Google Antigravity</h1>
+            <a href="https://www.facebook.com/happyliyuchilltiger/" target="_blank" class="header-fb-badge" title="快樂鯉魚秋老虎 FB粉絲專頁">
+                <i class="fa-brands fa-facebook"></i> 快樂鯉魚秋老虎
+            </a>
+        </div>
+        <p>教師 50 項核心全能實戰 DashBoard</p>
+    </div>
+    <div class="header-progress-wrap">
+        <div class="progress-text-row">
+            <span><i class="fa-solid fa-rocket"></i> 解鎖進度</span>
+            <span id="stats">0 / 50 (0%)</span>
+        </div>
+        <div class="progress-wrap"><div id="progress-bar"></div></div>
+    </div>
+</header>
+
+<main>
+    <div class="search-container">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="search-input" placeholder="搜尋魔法指令... (例如: 儀表板、成績、課堂破冰)" oninput="filterTasks(this.value)">
+    </div>
+
+    <div class="nav-categories" id="nav-cats"></div>
+
+    <div class="container" id="container">
+        <div id="no-result" class="no-result"><i class="fa-solid fa-ghost"></i> 找不到相關的教學應用，換個關鍵字試試看吧！</div>
+    </div>
+</main>
+
+<div id="mascot"><img src="image/LiyuChillGuy.svg" alt="Mascot" onerror="this.style.display='none'"></div>
+
+<footer>
+    <a href="https://www.facebook.com/happyliyuchilltiger/" target="_blank" class="fb-link">
+        <i class="fa-brands fa-facebook" style="font-size: 1.2rem;"></i> 快樂鯉魚秋老虎
+    </a>
+    <div class="copyright">Copyright © Liyuchiutiger Gongminshen</div>
+    <p style="font-size: 0.8rem; margin-top: 5px;"><i class="fa-solid fa-wand-magic-sparkles"></i> Powered by Google Antigravity Agent Toolkit</p>
+</footer>
+
+<div class="actions-right">
+    <button class="action-float" onclick="resetAll()" title="重置進度"><i class="fa-solid fa-rotate-right"></i></button>
+</div>
+
+<script>
+const cats =[
+    { id:"a", t:"網頁開發與基礎實戰", range:[1,9], icon:"fa-laptop-code" },
+    { id:"b", t:"進階視覺小工具", range:[10,17], icon:"fa-eye" },
+    { id:"c", t:"行政自動化類 (Python)", range:[18,26], icon:"fa-file-code" },
+    { id:"d", t:"互動引力場", range:[27,35], icon:"fa-gamepad" },
+    { id:"e", t:"專業品牌力", range:[36,43], icon:"fa-id-card" },
+    { id:"f", t:"技術核心與普惠", range:[44,50], icon:"fa-microchip" }
+];
+
+/* 
+ * 資料結構全面移除 Emoji。
+ * sceneTag 現為純文字，將由 getSceneConfig() 動態分配 Font Awesome 圖示。
+ */
+const rawData =[
+    { title:"個人數位名片 (建立數位形象)", step:"1. 確認個人聯絡資訊。\n2. 複製指令給 AI 產出代碼。\n3. 將代碼貼上至網頁預覽工具。", pr:"【角色設定】你是一位專業的前端 UI 設計師。\n【任務目標】請幫我撰寫一個「教師個人數位名片」的單頁 HTML 程式碼。\n【視覺風格】背景請使用柔和的「粉藍色系」漸層，排版需要置中對齊，且支援手機版響應式設計。\n【內容區塊】請包含以下三個區塊：\n1. 關於我（請預留文字替換空間）\n2. 教學理念\n3. 聯絡方式（請加上 Facebook 官方 Font Awesome 按鈕連結）\n【注意事項】如果需要我提供具體文字，請在程式碼產出後詢問我。", techTag:"網頁互動", sceneTag:"品牌經營", tip:"語意微調：若 AI 產出的顏色不喜歡，可直接回覆：「幫我把背景換成溫暖的莫蘭迪粉色」。" },
+    { title:"課堂隨機抽點器", step:"1. 準備學生名單。\n2. 執行代碼產出抽籤器。\n3. 投影至大螢幕使用。", pr:"【角色設定】你是一位精通 JavaScript 互動的工程師。\n【任務目標】請幫我製作一個「網頁版隨機抽點器」，用於增強課堂互動。\n【功能要求】\n1. 畫面上要有一個大大的「開始」與「停止」按鈕。\n2. 點擊開始後，畫面中間會快速滾動顯示學生的名字。\n3. 點擊停止後，要有一個放大的動畫效果來定格中獎學生的名字。\n【注意事項】請先在程式碼中建立一個假名單（例如：小明、小華、大同），讓我後續可以自行替換。", techTag:"網頁互動", sceneTag:"課堂破冰" },
+    { title:"教學資源連結牆 (Resource Hub)", step:"1. 整理教學常用連結。\n2. 產出 RWD 網頁。\n3. 傳送至班級群組方便手機點閱。", pr:"【任務目標】請幫我製作一個「教學資源導航」的單頁 HTML。\n【裝置要求】此網頁 100% 針對「手機版」設計，按鈕必須夠大，方便手指點擊。\n【內容要求】畫面上需要有三個大按鈕，請套用 Font Awesome 圖示並用不同顏色區隔：\n1. 學校官網 (fa-school)\n2. 酷課雲 (fa-cloud)\n3. 我的雲端硬碟 (fa-folder-open)\n【視覺風格】請加入一點科技感，按鈕點擊時要有按壓的回饋特效。", techTag:"網頁互動", sceneTag:"行政解脫" },
+    { title:"智慧教學儀表板 (Dashboard)", step:"1. 整合剛才製作的所有小工具。\n2. 要求 AI 套用儀表板佈局。\n3. 設為教師專用入口。", pr:"【任務目標】請幫我寫一個「智慧教學儀表板」的入口網頁。\n【版面規格】\n- 網頁頂部（Header）：顯示我的姓名「[請輸入教師姓名]」與一句歡迎詞。\n- 中間區塊：需要有三個整齊美觀的按鈕（或卡片），分別標示並連結到剛才完成的「數位名片」、「抽點器」與「資源連結牆」。\n- 網頁底部（Footer）：顯示今天的動態日期（請用 JS 抓取）。\n【設計要求】整體風格要具備質感，且在手機上看起來也必須是完美的響應式佈局。", techTag:"網頁互動", sceneTag:"行政解脫" },
+    { title:"自動生成互動式網頁講義", step:"1. 準備講義大綱文字檔。\n2. 讓 AI 將文字轉為可摺疊式 HTML。\n3. 發布給學生閱讀。", pr:"【任務目標】請將我提供的教材大綱轉化為具備互動效果的單頁講義網頁。\n【功能要求】\n1. 每個大標題下的內容必須是可以「點擊折疊/展開」的（Accordion 效果）。\n2. 重要的專有名詞請加上「高亮底色（Highlight）」。\n3. 視覺風格請參考 Google 的 Material Design，乾淨俐落。\n【大綱內容】[請在此貼上您的講義大綱]", techTag:"網頁互動", sceneTag:"備課神器" },
+    { title:"開發線上測驗計分系統", step:"1. 列出五題選擇題。\n2. 讓 AI 撰寫前端計分邏輯。\n3. 學生測驗後立即看分數。", pr:"【任務目標】請幫我寫一個純 Vanilla JS 的線上小測驗系統。\n【規格要求】\n1. 系統內建 5 題選擇題（請先幫我生成 5 題生活常識作為範例）。\n2. 畫面一次顯示一題，選答後自動跳下一題。\n3. 測驗結束後，要顯示總得分，並根據分數給予不同的回饋評語（例如 100分：太棒了！）。", techTag:"網頁互動", sceneTag:"學習評量" },
+    { title:"單字閃卡學習系統", step:"1. 準備中英對照詞庫。\n2. 產出具備翻轉動畫的網頁。\n3. 投影或讓學生用平板複習。", pr:"【任務目標】請用 HTML/CSS/JS 製作一個「單字閃卡（Flashcard）」複習網頁。\n【互動要求】\n1. 畫面上有一張大卡片，正面顯示英文單字。\n2. 點擊卡片時，卡片要有 3D 翻轉的 CSS 動畫（Flip effect）。\n3. 翻面後顯示中文意思與一句簡單例句。\n4. 卡片下方要有「下一個」按鈕來切換單字。", techTag:"網頁互動", sceneTag:"備課神器" },
+    { title:"愚人節趣味教學驚喜", step:"1. 設定驚喜互動文字。\n2. 嵌入課程網頁中。\n3. 觀察學生點擊反應。", pr:"【任務目標】請幫我寫一個帶有「趣味小驚喜」的網頁腳本。\n【互動流程】\n1. 網頁上有一個看似嚴肅的按鈕「點此下載平時測驗卷」。\n2. 學生點擊後，不要下載檔案，而是畫面開始 3 秒倒數。\n3. 倒數結束後，畫面跳出滿滿的彩帶特效（Confetti），並顯示大字：「騙你的！今天沒有考試，祝大家愚人節快樂！老師愛你們！」。", techTag:"網頁互動", sceneTag:"班級經營" },
+    { title:"電路組件拖放檢測器", step:"1. 構思基礎物理實驗。\n2. 實作拖放邏輯。\n3. 確認迴路閉合判別。", pr:"【任務目標】請幫我製作一個簡單的「網頁版物理電路練習器」。\n【功能要求】\n1. 畫面左側有「電池」與「燈泡」的圖示（請直接使用 Font Awesome 的 fa-battery-full 與 fa-lightbulb）。\n2. 支援滑鼠拖放（Drag & Drop）功能。\n3. 當我把電池與燈泡拖拉到指定區域並且接觸時，畫面上的燈泡顏色要變黃並加上發光陰影，顯示「迴路完成！」。", techTag:"網頁互動", sceneTag:"實境模擬" },
+
+    { title:"班級倒數計時器", step:"1. 輸入指令生成全螢幕計時器。\n2. 設定需要的時間長度。\n3. 投影至大螢幕控制節奏。", pr:"【任務目標】請幫我製作一個全螢幕大字體的倒數計時器網頁。\n【視覺風格】背景要深藍色（科技感），數字要使用非常顯眼的亮綠色，且字體要盡可能大，確保坐最後一排的學生也看得到。\n【互動特效】\n1. 具備開始、暫停、重置按鈕。\n2. 當時間倒數至 0 的瞬間，整個螢幕背景要閃爍紅光，並在畫面正中央顯示大字：『時間到，請看黑板』。", techTag:"網頁互動", sceneTag:"班級經營", tip:"實戰秘訣：若字體不夠大，可以跟 AI 說「請將數字部分的 CSS font-size 設定為 15vw 以上」。" },
+    { title:"隨機課堂鼓勵金句", step:"1. 建立正向金句字庫。\n2. 產出隨機顯示網頁。\n3. 每天上課前投影暖身。", pr:"【任務目標】請製作一個「每日金句」網頁，用來鼓勵學生。\n【功能要求】每次重新整理網頁時，都會隨機顯示一則鼓勵學生的繁體中文勵志金句（請先幫我在程式碼中內建 10 句適合中學生的名言）。\n【排版設計】\n1. 文字必須超級巨大且絕對置中。\n2. 背景不要單調的純色，請使用「溫馨、充滿朝氣」的 CSS 色彩漸層（例如晨曦橘、櫻花粉）。", techTag:"網頁互動", sceneTag:"班級經營" },
+    { title:"心情簽到小工具", step:"1. 部署簽到網頁。\n2. 讓學生用平板或手機點擊。\n3. 根據回饋給予心理支持。", pr:"【任務目標】做一個讓學生表達心情的簡單互動網頁。\n【功能要求】\n1. 畫面上橫排三個大大的心情按鈕，請引入 Font Awesome 並使用以下圖示：fa-face-smile (開心)、fa-face-meh (普通)、fa-face-sad-tear (需要安慰)。\n2. 點擊笑臉時，跳出「太棒了！把好心情分享給同學吧！」\n3. 點擊普通時，跳出「平平淡淡也是一種幸福，今天繼續加油！」\n4. 點擊哭臉時，跳出「沒關係的，深呼吸，老師隨時在這裡等你來聊聊。」\n5. 點擊後下方會顯示「今日簽到成功」的提示標籤。", techTag:"網頁互動", sceneTag:"班級經營" },
+    { title:"精美網頁邀請函 (親師會)", step:"1. 提供活動時間與地點。\n2. 請 AI 套用優雅排版。\n3. 產生連結發給家長。", pr:"【角色設定】你是一位具備質感的網頁設計師。\n【任務目標】請幫我寫一個「親師座談會邀請函」的網頁。\n【區塊要求】\n1. 封面：優雅的標題與歡迎詞。\n2. 倒數計時區：距離座談會還有幾天幾小時。\n3. 行程表：使用 Timeline（時間軸）的方式呈現當日流程。\n4. 回覆表單按鈕：連結至 Google 表單（請預留 href 讓我替換）。", techTag:"網頁互動", sceneTag:"親師溝通" },
+    { title:"HTML 階層感教學簡報", step:"1. 將 PPT 內容文字化。\n2. 轉換為呈現視圖。\n3. 透過左右鍵切換上課。", pr:"【任務目標】請將我提供的文字內容，轉化為「單頁式 HTML 簡報（Presentation）」。\n【互動要求】\n1. 不需要滾動軸，只能透過鍵盤的「左、右方向鍵」來切換上下張投影片。\n2. 切換時要有平滑的淡入淡出（Fade in/out）效果。\n【視覺風格】背景要高級的深灰色調，文字為白色，凸顯專業感。\n【內容】[請填入簡報文字]", techTag:"網頁互動", sceneTag:"備課神器" },
+    { title:"色盲友善與無障礙分析", step:"1. 貼上現有的網頁 CSS。\n2. 請 AI 檢查對比度。\n3. 取得修正後的代碼。", pr:"【角色設定】你是一位 Accessibility (無障礙網頁) 專家。\n【任務目標】請幫我檢查以下這段 CSS 配色，確認是否符合 WCAG 色盲友善標準（特別是紅綠色盲）。\n【執行動作】若發現對比度不足或配色容易混淆，請直接指出問題點，並提供符合標準的替代 Hex 顏色代碼。\n【CSS 代碼】[在此貼上您的代碼]", techTag:"代碼審查", sceneTag:"普惠教育" },
+    { title:"Web Speech 語音練習器", step:"1. 使用 Chrome 瀏覽器開啟。\n2. 同意麥克風權限。\n3. 讓學生朗讀並比對結果。", pr:"【任務目標】請使用 Web Speech API 製作一個「英文口說練習器」。\n【功能要求】\n1. 畫面上顯示一個英文句子：「Welcome to our class!」\n2. 有一個「開始錄音」按鈕，點擊後啟動麥克風接收語音。\n3. 將辨識出來的文字與標準句子進行比對，若完全正確顯示綠色的「Excellent!」，若有錯顯示紅色並列出系統聽到的內容。", techTag:"網頁互動", sceneTag:"實境模擬" },
+    { title:"自動化班級點印機", step:"1. 定義紙張與卡片尺寸。\n2. 自動排版名單文字。\n3. 存為 PDF 批次裁切列印。", pr:"【任務目標】請寫一個專門用來「列印」的 HTML 模板。\n【排版要求】\n1. 頁面必須設定為 A4 尺寸的列印樣式（@media print）。\n2. 網頁中包含 30 個大小相同的「獎勵小卡」區塊，要能整齊排列在 A4 紙上不跑版。\n3. 請寫一個 JS 陣列讓我輸入 30 位學生的姓名，網頁載入時自動將姓名填入每一張小卡中。", techTag:"網頁互動", sceneTag:"行政解脫" },
+
+    { title:"環境準備與修復 (核心保險)", step:"1. 開啟終端機或命令提示字元。\n2. 請 AI 判斷是否具備 Python。\n3. 執行基礎腳本測試。", pr:"【任務目標】我要準備執行 Python 自動化腳本，但我不知道電腦環境是否設定好。\n【執行動作】\n1. 請告訴我如何檢查目前的系統（Windows/Mac）是否已安裝 Python？\n2. 如果沒有安裝，請給我最簡單白話的安裝步驟指引。\n3. 如果已安裝，請給我一段最簡單的『Hello World』測試腳本，教我如何執行它以確認環境正常。", techTag:"環境建置", sceneTag:"系統維護", tip:"實戰秘訣：在執行 Python 時，若找不到路徑，可先在終端機輸入 dir (Win) 或 ls (Mac) 查看當前目錄。" },
+    { title:"檔案自動分類神器", step:"1. 準備混亂檔案的資料夾。\n2. 執行 Python 腳本。\n3. 檢查副檔名是否被正確歸類。", pr:"【任務目標】請寫一個 Python 腳本，幫我整理雜亂的檔案。\n【邏輯規格】\n1. 執行時，先要求使用者輸入「要處理的資料夾路徑」。\n2. 掃描該路徑下的所有檔案，並建立分類子資料夾（若不存在則自動建立）。\n3. 將 .pdf 與 .docx 移動到『教學講義』資料夾。\n4. 將 .jpg 與 .png 移動到『活動照片』資料夾。\n5. 將其餘不認識的副檔名移動到『待處理』資料夾。\n【例外處理】請印出整理進度，若遇到同名檔案請略過並提示。", techTag:"Python", sceneTag:"行政解脫" },
+    { title:"學生作業批次更名器", step:"1. 將所有作業放入同一資料夾。\n2. 執行腳本加入學年度前綴。\n3. 檢查整理後的檔名。", pr:"【任務目標】我有一包學生上傳的作業，檔名非常混亂，請幫我寫一個 Python 批次更名腳本。\n【更名規則】\n請將目標資料夾內所有的檔案名稱前面，統一加上前綴字串：『113 學年度_高一甲班_』。\n【注意事項】\n1. 必須保留檔案原本的名稱與副檔名（例如 作業.docx 變成 113 學年度_高一甲班_作業.docx）。\n2. 腳本執行前，請先列出即將修改的檔案清單讓我確認。", techTag:"Python", sceneTag:"行政解脫" },
+    { title:"空白名單快速產生器", step:"1. 提供學生姓名列表。\n2. 執行腳本建立資料夾。\n3. 輕鬆發配或收集對應作業。", pr:"【任務目標】請寫一個 Python 腳本，幫我依據學生名單批量建立資料夾。\n【資料來源】我有一串學生姓名陣列：『王小明, 李小華, 張大同, 林快樂, 陳平安』。\n【執行動作】\n在腳本執行的當前目錄下，為這五位學生分別建立一個與他們「姓名同名」的空白資料夾，方便我後續收集或派發他們的個人作業檔案。", techTag:"Python", sceneTag:"行政解脫" },
+    { title:"一鍵全班成績評語分析", step:"1. 執行 Python 腳本。\n2. 模擬生成分數並判斷級別。\n3. 查看統計結果與及格人數。", pr:"【任務目標】請寫一個 Python 腳本來模擬並分析全班成績。\n【執行步驟】\n1. 隨機產生 30 個介於 0 到 100 之間的整數，代表全班 30 位學生的分數。\n2. 迴圈判斷每位學生的等級：\n   - 90 分以上賦予評語『表現卓越』\n   - 60 到 89 分賦予評語『及格』\n   - 60 分以下賦予評語『仍須努力』\n3. 在終端機印出一張整齊的表格（包含座號 1-30、分數、評語）。\n4. 腳本最後要印出「及格人數（含卓越）總計：X 人」。", techTag:"Python", sceneTag:"學習評量", tip:"實戰秘訣：建議引導 AI 使用 Gemini Flash 模型，反應最快且額度充足。" },
+    { title:"自動化成績單整理 (CSV 分析)", step:"1. 準備真實成績 CSV 檔。\n2. 請 AI 讀取並計算平均。\n3. 輸出不及格預警名單。", pr:"【任務目標】請用 Python 撰寫一個 CSV 成績分析腳本。\n【規格要求】\n1. 讀取同目錄下的 scores.csv 檔案（欄位包含：姓名、國文、英文、數學）。\n2. 計算出每一科的全班平均分數與標準差。\n3. 篩選出「有任何一科低於 60 分」的學生名單，並匯出成一個新的 warning_list.csv 檔案。", techTag:"數據處理", sceneTag:"學習評量" },
+    { title:"段考分數趨勢圓餅圖", step:"1. 準備分數級距數據。\n2. 透過 Python Matplotlib 畫圖。\n3. 存為圖片放入報告。", pr:"【任務目標】請使用 Python 的 Matplotlib 套件，幫我繪製成績分佈圖。\n【數據來源】A級(90-100): 5人, B級(80-89): 12人, C級(60-79): 10人, D級(不及格): 3人。\n【繪圖要求】\n1. 繪製一個圓餅圖（Pie Chart）來顯示各級距佔比。\n2. 圖表必須有明確的標題、百分比標籤。\n3. 腳本執行後，直接將圖表存檔為 score_chart.png。", techTag:"數據處理", sceneTag:"學習評量" },
+    { title:"機率分佈自動繪圖器", step:"1. 執行大量隨機模擬腳本。\n2. 收集丟硬幣樣本。\n3. 產生直方圖可視化教學。", pr:"【任務目標】我要在數學課上講解大數法則，請寫一個 Python 模擬腳本。\n【執行動作】\n1. 模擬「丟擲一枚公正硬幣」 1000 次，記錄正面與反面出現的次數。\n2. 重新執行這個「丟1000次」的實驗 500 回，記錄每一回正面出現的機率。\n3. 用 matplotlib 畫出這 500 回正面機率的「直方圖（Histogram）」，證明分佈會集中在 0.5 附近。", techTag:"Python", sceneTag:"實境模擬" },
+    { title:"批量生成研習證書 PDF", step:"1. 準備名單 CSV 與 HTML 模板。\n2. 套用 Python 腳本替換文字。\n3. 批量轉換並輸出 PDF。", pr:"【任務目標】請撰寫 Python 腳本，批量將 HTML 證書模板轉換為 PDF。\n【執行邏輯】\n1. 讀取名單清單 names.txt。\n2. 讀取模板 certificate.html（裡面有一個佔位符 {{NAME}}）。\n3. 迴圈替換名字後，使用 pdfkit 或類似套件，將每一位學生的證書輸出為獨立的 姓名_證書.pdf 檔案。", techTag:"Python", sceneTag:"行政解脫" },
+
+    { title:"抓取學術文章摘要 (多篇總結)", step:"1. 收集論文網址。\n2. 貼給 AI 提取核心摘要。\n3. 合併為綜合觀點。", pr:"【角色】學術研究助理\n【目標】閱讀以下提供的三篇教育科技論文摘要。\n【要求】找出它們對於「AI 融入教學」的共同觀點與分歧處，並用繁體中文列出 3 點給第一線教師的具體實作建議。\n【文本】[請貼上摘要]", techTag:"學術處理", sceneTag:"備課神器" },
+    { title:"多語系教材翻譯與校對", step:"1. 上傳原件。\n2. 設定翻譯風格。\n3. 自動校對術語。", pr:"【角色】專業雙語教育專家\n【目標】將以下中文講義翻譯為英文。\n【要求】\n1. 語氣要適合國高中生閱讀，避免過於艱澀的單字。\n2. 遇到學術專有名詞（如：光合作用）必須翻譯精準。\n3. 請保持原文的 Markdown 條列式排版格式。", techTag:"文本生成", sceneTag:"備課神器" },
+    { title:"備課筆記自動整理打包", step:"1. 錄入零散隨筆思路。\n2. 指令結構化處理。\n3. 生成最終備課教案。", pr:"【角色】教學設計師\n【目標】將我雜亂的點子整理成結構化的教案。\n【要求】請將以下文字轉化為包含：學習目標、引起動機(5mins)、核心活動(20mins)、總結評量(10mins) 的表格格式。\n【我的隨筆】[貼上筆記]", techTag:"文本生成", sceneTag:"備課神器" },
+    { title:"寫作題目關鍵字引導器", step:"1. 輸入核心主題。\n2. 產出輻射關鍵字。\n3. 建立寫作大綱。", pr:"【任務】我今天要教學生寫作，題目是「[請輸入題目，如：那一刻，我長大了]」。\n【要求】請幫我生成：\n1. 10 個可以用來刺激學生靈感的「視覺化關鍵字」。\n2. 3 種不同風格的「開頭引導語（破題法、懸疑法、抒情法）」範例，供學生參考。", techTag:"文本生成", sceneTag:"寫作引導" },
+    { title:"古文現代化解析對譯", step:"1. 錄入經典文言文。\n2. 語法結構解析。\n3. 產出精確翻譯。", pr:"【角色】國文科教師\n【目標】對這段古文進行現代漢語對講譯。\n【要求】\n1. 左側保留原文，右側對應白話文。\n2. 請特別標記（加粗）出文中的「通假字」與「特殊句式（如倒裝句）」，並在下方加註解釋。\n【文本】[貼上古文]", techTag:"文本生成", sceneTag:"備課神器" },
+    { title:"核心素養雷達圖製作", step:"1. 評估各維度表現。\n2. 生成幾何路徑。\n3. 分析弱點區域。", pr:"【任務】請用 HTML+JS (Canvas 或 Chart.js) 幫我畫一個「學生核心素養雷達圖」。\n【規格】有五個維度：溝通力、邏輯力、創造力、合作力、執行力。請寫死一組假資料（滿分 10 分），並將多邊形填滿半透明的藍色。", techTag:"數據處理", sceneTag:"學習評量" },
+    { title:"個別化學習 Dashboard", step:"1. 追蹤學生的細項表現。\n2. 定義進度。\n3. 生成視覺儀表板。", pr:"【任務】請用純 HTML/CSS 刻出一個「學生個人學習進度卡片」。\n【規格】\n1. 左邊有學生大頭貼與姓名。\n2. 右邊有三條進度條（Progress Bar），分別代表：作業完成率、隨堂測驗、參與度。\n3. 使用綠色代表優秀(>80%)，黃色代表警告(<60%)。", techTag:"網頁互動", sceneTag:"適性教學" },
+    { title:"學生作品熱點熱力圖", step:"1. 收集交互數據。\n2. 分析重點停留。\n3. 指引後續修改。", pr:"【角色】數據分析師\n【任務】這是我蒐集到的學生網頁點擊次數數據（首頁: 50次, 第一章: 45次, 第二章: 10次, 測驗頁: 8次）。\n【要求】請分析這個斷層代表的意義，並給出三個優化教材排版的具體建議，解決學生在第二章流失的問題。", techTag:"數據處理", sceneTag:"適性教學" },
+    { title:"家長分析報告 PDF 生成", step:"1. 套用專業術語。\n2. 自動注入學生成績。\n3. 個性化建議生成。", pr:"【角色】溫暖且專業的班導師\n【任務】根據學生的期末成績，寫一段給家長的分析報告。\n【數據】數學 45分 (班平均65)，國文 88分 (班平均70)。\n【要求】語氣要「先肯定優勢，再委婉點出弱勢」，並提供家長在寒假可以協助陪伴的 2 個具體可行作法，字數約 300 字。", techTag:"文本生成", sceneTag:"親師溝通" },
+    { title:"行事曆同步與提醒系統", step:"1. 整合各平台。\n2. 匯入全區塊日曆。\n3. 設定主動推播。", pr:"【任務】將文字轉為 iCal (.ics) 格式內容。\n【要求】我有三個重要活動：10/5 期中考、10/12 校外教學、10/20 親師座談。請幫我寫出完整的 .ics 檔案純文字內容，設定時區為 Asia/Taipei，並預設提前 1 天跳出警報提醒。", techTag:"系統應用", sceneTag:"行政解脫" },
+    { title:"監測競賽與研習報名開啟", step:"1. 設定監控網址。\n2. 偵測改動。\n3. 自動發送通知。", pr:"【任務】請寫一個簡單的 Python 網路爬蟲（使用 requests 與 BeautifulSoup）。\n【要求】抓取指定的網址，檢查網頁中是否出現「報名中」的字眼。若有，印出「[注意] 報名已開放！」，若無則印出「尚未開放」。", techTag:"Python", sceneTag:"行政解脫" },
+    { title:"收集範例素材 (CC 授權圖)", step:"1. 描述關鍵字。\n2. 過濾版權風險。\n3. 下載建檔。", pr:"【角色】教材資源蒐集員\n【任務】請幫我列出 5 個可以合法下載「CC0 免費商用授權圖片」的國外圖庫網站清單。\n【要求】附上網址，並簡述每一個網站擅長的圖片風格（如：風景、向量插畫、人像）。", techTag:"智能檢索", sceneTag:"備課神器" },
+    { title:"教材死鏈與失效檢查", step:"1. 定義檢查範圍。\n2. 掃描 HTTP 狀態。\n3. 生成替代建議。", pr:"【任務】請寫一個 Python 腳本來檢查網址是否失效。\n【要求】讀取一個包含多行 URL 的 links.txt 檔案，逐一發送請求。若回傳狀態碼為 200 印出 OK，若是 404 或連線失敗，則將該失效網址寫入 dead_links.log 中。", techTag:"Python", sceneTag:"系統維護" },
+    { title:"遊戲化學習 (密室逃脫)", step:"1. 設計情節謎題。\n2. 分支邏輯。\n3. 最終獎勵系統。", pr:"【任務】幫我設計一個結合「國中歷史（大航海時代）」的密室逃脫紙本解謎遊戲。\n【要求】\n1. 共有 3 道關卡。\n2. 每道關卡的答案必須是一個「數字」，三個數字組合起來是開啟寶箱的密碼。\n3. 請給出謎題內容與解答邏輯，需具備推理趣味性。", techTag:"文本生成", sceneTag:"課堂破冰" },
+    { title:"班級標誌 (Logo) 自動設計", step:"1. 提煉班級文化。\n2. 生成視覺商標。\n3. 品牌化應用。", pr:"【角色】專業 Logo 品牌設計師\n【任務】我們是高二甲班，班級口號是「如鷹展翅，無所畏懼」。我要使用 Midjourney / DALL-E 來生成班服 Logo。\n【要求】請幫我寫出 3 個不同風格的英文詠唱詞（Prompt）：1. 極簡線條風、2. 復古徽章風、3. 賽博龐克風。", techTag:"AI 生成", sceneTag:"品牌經營" },
+    { title:"個人 AI 教學助教培育", step:"1. 定義風格人設。\n2. 提供知識背景。\n3. 訓練穩定輸出。", pr:"【系統提示指令】從現在起，你是我的專屬「教學助理 AI」。\n【守則】\n1. 你的回答必須精簡，條列式說明，絕不廢話。\n2. 你的語氣要像一位資深且幽默的教育顧問。\n3. 若我給你的資料有邏輯漏洞，請直接無情指出。\n【指令】請回覆「準備就緒，老闆有何吩咐？」以確認你了解設定。", techTag:"專屬 AI", sceneTag:"AI 助教" },
+    { title:"多格式檔案轉換 (PDF轉MD)", step:"1. 上傳來源檔案。\n2. 提取表格與結構。\n3. 輸出乾淨的 Markdown 格式。", pr:"【任務】請解析我上傳的這份 PDF / 圖片檔案。\n【要求】\n1. 將裡面的文字完美轉換為 Markdown 格式。\n2. 若遇到表格，請嚴格轉換為 Markdown Table 語法。\n3. 忽略頁首頁尾的頁碼資訊，保留純粹的知識內容。", techTag:"數據處理", sceneTag:"備課神器" },
+    { title:"GitHub 專案協作指導", step:"1. 開啟遠端庫。\n2. 設定分支規範。\n3. 代碼審核與合併。", pr:"【角色】溫柔的 Git 導師\n【任務】我完全沒寫過程式，但我剛用 AI 生成了一個網頁 index.html，我想透過 GitHub Pages 免費發布它。\n【要求】請用最最最白話的方式，一步步教我如何操作 GitHub 網站把網頁傳上去並產生公開連結。不要教我用終端機，教我用網頁版點擊操作即可。", techTag:"環境建置", sceneTag:"系統維護" },
+    { title:"錄製技術教學演示影片", step:"1. 開啟 Agent 操作演示。\n2. 同步錄製畫面。\n3. 自動剪輯合成。", pr:"【任務】我要錄製一段軟體操作教學影片（OBS 錄影）。\n【要求】請幫我寫一份 3 分鐘的「逐字稿與分鏡表」。\n表格請分為三欄：時間段、畫面操作動作、講話旁白。主題是「如何把 Word 轉成 PDF」。語速要適中。", techTag:"文本生成", sceneTag:"備課神器" },
+    { title:"問答機器人 (FAQ Chatbot)", step:"1. 餵入課程資料。\n2. 訓練回答邏輯。\n3. 部署於課程群組。", pr:"【任務】請幫我整理一份常見問題集 (FAQ)，我要用來做班級 LINE 機器人的題庫。\n【要求】根據以下我的課程大綱與評分標準，預測學生最愛問的 5 個問題，並以「老師」的口吻擬定標準回答。\n【資料】[貼上評分規定]", techTag:"專屬 AI", sceneTag:"親師溝通" },
+    { title:"生成高品質教學插圖 (Image Gen)", step:"1. 描述教學視覺。\n2. 生成圖片素材。\n3. 置入講義教材中。", pr:"【任務】請幫我生成用於 PPT 簡報的圖片 Prompt。\n【主題】一位老師正在使用筆電，背後有發光的 AI 腦袋齒輪。\n【要求】請加上「扁平化設計(Flat design), 純白背景(White background), 向量插畫風格(Vector art), 企業配色(Corporate colors)」等關鍵字，確保圖案乾淨適合排版。", techTag:"AI 生成", sceneTag:"備課神器" },
+    { title:"班級電子書共編平台", step:"1. 權限分組管理。\n2. 即時編輯同步。\n3. 最終版面整合。", pr:"【任務】我要帶學生進行分組共編報告（使用 Google Docs）。\n【要求】請幫我設計一個「共編協作規範清單」。\n包含：如何標示誰寫了哪段？字體字號的統一個規定？遇到意見不合如何標記註解？請條列出 5 點實用的公約。", techTag:"系統應用", sceneTag:"班級經營" },
+    { title:"教學檔案品牌個人官網", step:"1. 整理過往作品。\n2. 選擇極簡佈局。\n3. 定時更新模塊。", pr:"【任務】請幫我構思個人教學檔案網站的「網站架構圖 (Sitemap)」。\n【要求】我是一位有 5 年經驗的國中數學老師，想參加教案大賽。網站需要包含哪些頁面（如：首頁、教學反思、獲獎紀錄...）？請給出分類與每個頁面該放的一句話簡介。", techTag:"文本生成", sceneTag:"品牌經營" },
+    { title:"撰寫學生評語範本 (關鍵字)", step:"1. 提供學生特質。\n2. 要求擴展。\n3. 微調語氣並匯出。", pr:"【任務】請根據關鍵字擴寫學期評語。\n【關鍵字】數理強、上課愛講話、有領導力、體育好。\n【要求】寫一段 150 字的評語。語氣要「欲揚先抑」，先點出可以改善的紀律問題，接著大幅讚賞他的領導天賦與學科表現，給予正向期許。", techTag:"文本生成", sceneTag:"班級經營" }
+];
+
+function getTechConfig(tag) {
+    if(tag.includes("Python")) return { bg: "#e3f2fd", color: "#0d47a1", icon: "fa-brands fa-python" };
+    if(tag.includes("網頁")) return { bg: "#fff3e0", color: "#e65100", icon: "fa-solid fa-globe" };
+    if(tag.includes("數據")) return { bg: "#e8f5e9", color: "#1b5e20", icon: "fa-solid fa-chart-pie" };
+    if(tag.includes("生成") || tag.includes("AI")) return { bg: "#f3e5f5", color: "#4a148c", icon: "fa-solid fa-wand-magic-sparkles" };
+    if(tag.includes("系統") || tag.includes("環境")) return { bg: "#eceff1", color: "#37474f", icon: "fa-solid fa-server" };
+    if(tag.includes("學術")) return { bg: "#fce4ec", color: "#880e4f", icon: "fa-solid fa-book-open" };
+    if(tag.includes("檢索")) return { bg: "#e0f2f1", color: "#004d40", icon: "fa-solid fa-magnifying-glass" };
+    if(tag.includes("審查")) return { bg: "#fbe9e7", color: "#bf360c", icon: "fa-solid fa-code" };
+    return { bg: "#f1f3f4", color: "#3c4043", icon: "fa-solid fa-tag" };
+}
+
+// 根據情境文字，回傳對應的 Font Awesome 圖示 Class
+function getSceneIcon(tag) {
+    if(tag.includes("品牌")) return "fa-solid fa-award";
+    if(tag.includes("破冰")) return "fa-solid fa-snowflake";
+    if(tag.includes("行政")) return "fa-solid fa-file-invoice";
+    if(tag.includes("備課")) return "fa-solid fa-book-open-reader";
+    if(tag.includes("評量")) return "fa-solid fa-chart-column";
+    if(tag.includes("班級")) return "fa-solid fa-users";
+    if(tag.includes("模擬")) return "fa-solid fa-flask";
+    if(tag.includes("親師")) return "fa-solid fa-handshake";
+    if(tag.includes("普惠")) return "fa-solid fa-universal-access";
+    if(tag.includes("維護")) return "fa-solid fa-screwdriver-wrench";
+    if(tag.includes("寫作")) return "fa-solid fa-pen-nib";
+    if(tag.includes("適性")) return "fa-solid fa-bullseye";
+    if(tag.includes("AI")) return "fa-solid fa-robot";
+    return "fa-solid fa-tag";
+}
+
+function render(){
+    const nav = document.getElementById('nav-cats');
+    const cont = document.getElementById('container');
+    
+    cats.forEach(c => {
+        const l = document.createElement('a'); 
+        l.href = `#${c.id}`; 
+        l.className = 'nav-btn'; 
+        l.innerHTML = `<i class="fa-solid ${c.icon}"></i> ${c.t.split(' ')[0]}`; 
+        nav.appendChild(l);
+        
+        const s = document.createElement('section'); 
+        s.className = 'category-group'; 
+        s.id = c.id;
+        s.innerHTML = `<h2 class="category-title"><i class="fa-solid ${c.icon}"></i> ${c.t}</h2><div class="task-grid" id="g-${c.id}"></div>`;
+        cont.appendChild(s);
+    });
+
+    rawData.forEach((t, i) => {
+        const id = i + 1;
+        const c = cats.find(cat => id >= cat.range[0] && id <= cat.range[1]); 
+        if(!c) return;
+        
+        const g = document.getElementById(`g-${c.id}`);
+        const card = document.createElement('div');
+        card.className = 'task-card'; 
+        card.id = `t-${id}`;
+        
+        card.dataset.title = t.title.toLowerCase();
+        card.dataset.pr = t.pr.toLowerCase();
+        card.dataset.techTag = t.techTag.toLowerCase();
+        card.dataset.sceneTag = t.sceneTag.toLowerCase();
+
+        if(localStorage.getItem(`c-${id}`) === 'true') card.classList.add('checked');
+        
+        const tConf = getTechConfig(t.techTag);
+        const sIcon = getSceneIcon(t.sceneTag);
+        
+        // 雙標籤 HTML 結構 (全面使用 Font Awesome)
+        const tagHTML = `
+            <div class="tag-group">
+                <span class="task-tag scene-tag"><i class="${sIcon}"></i> <span class="scene-text">${t.sceneTag}</span></span>
+                <span class="task-tag tech-tag" style="background: ${tConf.bg}; color: ${tConf.color};"><i class="${tConf.icon}"></i> <span class="tech-text">${t.techTag}</span></span>
+            </div>
+        `;
+        const tipHTML = t.tip ? `<div class="tip-box"><i class="fa-solid fa-lightbulb"></i> ${t.tip}</div>` : '';
+        
+        card.innerHTML = `
+            <div class="card-header" onclick="exp(${id})">
+                <div class="checkbox-container" onclick="event.stopPropagation();chk(${id})"></div>
+                <div class="task-id">${String(id).padStart(2,'0')}</div>
+                <div class="task-title">${t.title}</div>
+                ${tagHTML}
+                <div class="expand-icon"><i class="fa-solid fa-chevron-down"></i></div>
+            </div>
+            <div class="card-detail" id="d-${id}">
+                <div class="detail-label"><i class="fa-solid fa-list-check"></i> 操作步驟</div>
+                <div class="steps-box">${t.step.replace(/\n/g,'<br>')}</div>
+                
+                <div class="detail-label"><i class="fa-solid fa-wand-magic-sparkles"></i> 專業 Prompt 範例</div>
+                <div class="prompt-container">
+                    <div class="prompt-box" id="p-${id}">${t.pr}</div>
+                    <button class="copy-btn" onclick="copy(${id},this)" title="複製指令"><i class="fa-regular fa-copy"></i></button>
+                </div>
+                ${tipHTML}
+            </div>`;
+        g.appendChild(card);
+    });
+    upd();
+}
+
+function exp(id){ document.getElementById(`t-${id}`).classList.toggle('expanded'); }
+
+function chk(id){ 
+    const card = document.getElementById(`t-${id}`); 
+    localStorage.setItem(`c-${id}`, card.classList.toggle('checked')); 
+    upd(); 
+}
+
+function upd(){ 
+    let c = 0; 
+    for(let i=1; i<=50; i++) if(localStorage.getItem(`c-${i}`) === 'true') c++;
+    const percent = Math.round((c/50)*100);
+    document.getElementById('stats').innerText = `${c} / 50 (${percent}%)`;
+    document.getElementById('progress-bar').style.width = `${percent}%`;
+}
+
+function copy(id, btn){ 
+    navigator.clipboard.writeText(document.getElementById(`p-${id}`).innerText).then(() => {
+        const oldIcon = btn.innerHTML; 
+        btn.innerHTML = '<i class="fa-solid fa-check"></i>'; 
+        btn.style.background = 'var(--success)';
+        btn.style.borderColor = 'var(--success)';
+        setTimeout(() => { 
+            btn.innerHTML = oldIcon; 
+            btn.style.background = ''; 
+            btn.style.borderColor = '';
+        }, 1500);
+    });
+}
+
+function resetAll(){ 
+    if(confirm('確定要重置所有打勾進度嗎？此操作無法還原喔！')){ 
+        for(let i=1; i<=50; i++) localStorage.removeItem(`c-${i}`); 
+        location.reload(); 
+    } 
+}
+
+/* 搜尋高亮系統 (完美支援所有文字與雙標籤，無任何 Emoji 殘留) */
+function filterTasks(keyword) {
+    const rawKeyword = keyword.trim();
+    keyword = rawKeyword.toLowerCase();
+    let totalVisible = 0;
+
+    const escapeRegExp = (string) => string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const regex = keyword ? new RegExp(`(${escapeRegExp(keyword)})`, 'gi') : null;
+
+    cats.forEach(c => {
+        const group = document.getElementById(c.id);
+        const cards = group.querySelectorAll('.task-card');
+        let groupVisible = 0;
+
+        cards.forEach(card => {
+            const id = parseInt(card.id.split('-')[1]);
+            const t = rawData[id - 1]; 
+            const match = t.title.toLowerCase().includes(keyword) || 
+                          t.pr.toLowerCase().includes(keyword) || 
+                          t.techTag.toLowerCase().includes(keyword) ||
+                          t.sceneTag.toLowerCase().includes(keyword);
+
+            card.style.display = match ? 'block' : 'none';
+            
+            if(match) {
+                groupVisible++;
+                
+                const titleEl = card.querySelector('.task-title');
+                const promptEl = card.querySelector('.prompt-box');
+                const techTagEl = card.querySelector('.tech-text');
+                const sceneTagEl = card.querySelector('.scene-text');
+
+                if (keyword) {
+                    titleEl.innerHTML = t.title.replace(regex, '<mark class="highlight">$1</mark>');
+                    promptEl.innerHTML = t.pr.replace(regex, '<mark class="highlight">$1</mark>');
+                    techTagEl.innerHTML = t.techTag.replace(regex, '<mark class="highlight">$1</mark>');
+                    sceneTagEl.innerHTML = t.sceneTag.replace(regex, '<mark class="highlight">$1</mark>');
+                } else {
+                    titleEl.innerHTML = t.title;
+                    promptEl.innerHTML = t.pr;
+                    techTagEl.innerHTML = t.techTag;
+                    sceneTagEl.innerHTML = t.sceneTag;
+                }
+            }
+        });
+
+        group.style.display = groupVisible > 0 ? 'block' : 'none';
+        totalVisible += groupVisible;
+    });
+
+    document.getElementById('no-result').style.display = totalVisible === 0 ? 'block' : 'none';
+}
+
+// 吉祥物拖曳 (滑鼠+觸控)
+const m = document.getElementById('mascot'); 
+let dr = false, sx, sy, cx = 0, cy = 0;
+
+m.onmousedown = (e) => { dr = true; sx = e.clientX - cx; sy = e.clientY - cy; m.style.transition = 'none'; };
+document.addEventListener('mousemove', (e) => { if(!dr) return; cx = e.clientX - sx; cy = e.clientY - sy; m.style.transform = `translate3d(${cx}px,${cy}px,0)`; });
+document.addEventListener('mouseup', () => { if(dr) { dr = false; m.style.transition = 'filter 0.3s, transform 0.1s'; }});
+
+m.addEventListener('touchstart', (e) => { dr = true; sx = e.touches[0].clientX - cx; sy = e.touches[0].clientY - cy; m.style.transition = 'none'; }, {passive: false});
+document.addEventListener('touchmove', (e) => { if(!dr) return; e.preventDefault(); cx = e.touches[0].clientX - sx; cy = e.touches[0].clientY - sy; m.style.transform = `translate3d(${cx}px,${cy}px,0)`; }, {passive: false});
+document.addEventListener('touchend', () => { if(dr) { dr = false; m.style.transition = 'filter 0.3s, transform 0.1s'; }});
+
+render();
+</script>
+</body>
+</html>
